@@ -11,6 +11,7 @@ Code ví dụ lập trình **STM32F103C8T6 (Blue Pill)** bằng thư viện **HA
 
 | Bài | Nội dung |
 |---|---|
+| [Bai1_First_Project](Bai1_First_Project) | Tạo project đầu tiên với CubeMX – nháy LED PC13 |
 | [Bai3_Blink_Led](Bai3_Blink_Led) | GPIO Output – nháy LED |
 | [Bai4_EXTI](Bai4_EXTI) | Ngắt ngoài EXTI |
 | [Bai5_Timer_Base](Bai5_Timer_Base) | Timer cơ bản, ngắt tràn timer |
@@ -32,6 +33,10 @@ Code ví dụ lập trình **STM32F103C8T6 (Blue Pill)** bằng thư viện **HA
 | [Bai21_GPIO_Bit_Band](Bai21_GPIO_Bit_Band) | Truy cập GPIO bằng Bit-Banding |
 | [Bai22_Retarget_Printf](Bai22_Retarget_Printf) | Retarget `printf` ra UART |
 | [Bai22_STM32_CAN_BUS](Bai22_STM32_CAN_BUS) | Giao tiếp CAN Bus |
+| [Bai23_Option_Bytes](Bai23_Option_Bytes) | Khoá code bằng Option Bytes (Read Protection) |
+| [Bai24_Bootloader](Bai24_Bootloader) | Bootloader (0x08000000, 16 KB) nhảy sang Application (0x08004000, 48 KB) |
+| [Bai25_Low_Power](Bai25_Low_Power) | Sleep / Stop / Standby, đánh thức bằng nút PA0 |
+| [Bai26_Ring_Buffer_UART](Bai26_Ring_Buffer_UART) | Nhận lệnh UART bằng Ring Buffer |
 
 ## Cách sử dụng
 
@@ -41,7 +46,13 @@ Code ví dụ lập trình **STM32F103C8T6 (Blue Pill)** bằng thư viện **HA
    ```
 2. Mở file `MDK-ARM/*.uvprojx` trong thư mục bài muốn chạy bằng Keil µVision.
 3. Build (F7), cắm ST-Link rồi nạp (F8).
-4. Muốn thay đổi cấu hình chân / ngoại vi: mở file `.ioc` bằng STM32CubeMX, chỉnh rồi Generate Code lại.
+4. Muốn thay đổi cấu hình chân / ngoại vi: mở file `.ioc` bằng STM32CubeMX, chỉnh rồi Generate Code lại. Code tự viết đặt trong các khối `/* USER CODE BEGIN ... */ ... /* USER CODE END ... */` để không bị xoá khi Generate.
+
+**Dùng STM32CubeIDE thay cho Keil** (có ở Bai1, Bai23–Bai26): vào *File → Import → General → Existing Projects into Workspace*, chọn thư mục `STM32CubeIDE` trong bài, rồi Build. Thư mục này có sẵn startup (`startup_stm32f103c8tx.s`) và linker script (`STM32F103C8TX_FLASH.ld`), dùng chung `Core/` và `Drivers/` với project Keil.
+
+Với **Bai24_Bootloader**, nạp project `Bootloader` trước rồi đến `Application`; vùng Flash của mỗi project đã đặt sẵn (Keil: IROM1, CubeIDE: file `.ld`).
+
+Các ví dụ để chân SWD bật (SYS → Debug = Serial Wire). Nếu chọn *No Debug*, sau khi nạp ST-Link sẽ không kết nối lại được; khi đó gạt BOOT0 = 1, nhấn reset, xoá chip bằng STM32CubeProgrammer rồi gạt BOOT0 về 0.
 
 ## Liên kết
 

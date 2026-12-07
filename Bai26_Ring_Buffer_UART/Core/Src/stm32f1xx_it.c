@@ -56,9 +56,8 @@
 /* USER CODE END 0 */
 
 /* External variables --------------------------------------------------------*/
-
-/* USER CODE BEGIN EV */
 extern UART_HandleTypeDef huart1;
+/* USER CODE BEGIN EV */
 
 /* USER CODE END EV */
 
@@ -217,4 +216,3 @@ void USART1_IRQHandler(void)
 /* USER CODE BEGIN 1 */
 
 /* USER CODE END 1 */
-/************************ (C) COPYRIGHT STMicroelectronics *****END OF FILE****/
